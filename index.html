@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Divertido da Dafne!</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', sans-serif;
+      background: linear-gradient(to right, #f9d423, #ff4e50);
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #ff7e5f;
+    }
+
+    .quiz-container {
+      background-color: #fff8dc;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .question {
+      font-size: 1.3em;
+      margin-bottom: 15px;
+      color: #ff6f61;
+    }
+
+    .options button {
+      background-color: #ffb347;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    .options button:hover {
+      background-color: #ff7e5f;
+      color: white;
+    }
+
+    .score {
+      font-size: 1.3em;
+      margin-top: 20px;
+      color: #ff6f61;
+    }
+
+    .next-btn {
+      margin-top: 20px;
+      padding: 10px 25px;
+      font-size: 1em;
+      background-color: #76c7c0;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .next-btn:hover {
+      background-color: #34a0a4;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Quiz Divertido da Dafne!</h1>
+  <div class="quiz-container">
+    <div id="quiz">
+      <div class="question" id="question">Pergunta aparece aqui</div>
+      <div class="options">
+        <button class="option-btn" id="option0"></button>
+        <button class="option-btn" id="option1"></button>
+        <button class="option-btn" id="option2"></button>
+        <button class="option-btn" id="option3"></button>
+      </div>
+      <button class="next-btn" id="nextBtn" style="display:none;">Próxima</button>
+      <div class="score" id="score" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      { 
+        question: "Quem construiu a arca para sobreviver ao dilúvio?",
+        options: ["Moisés", "Noé", "Abraão", "Davi"],
+        answer: 1
+      },
+      {
+        question: "Qual é o primeiro livro da Bíblia?",
+        options: ["Gênesis", "Êxodo", "Salmos", "Mateus"],
+        answer: 0
+      },
+      {
+        question: "Quantos dias Deus levou para criar o mundo?",
+        options: ["5", "6", "7", "8"],
+        answer: 1
+      },
+      {
+        question: "Qual é a capital do Brasil?",
+        options: ["Rio de Janeiro", "São Paulo", "Brasília", "Salvador"],
+        answer: 2
+      },
+      {
+        question: "Qual animal levou Jonas para dentro da barriga?",
+        options: ["Leão", "Baleia", "Peixe gigante", "Elefante"],
+        answer: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const q = quizData[currentQuestion];
+      document.getElementById("question").textContent = q.question;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById("option" + i);
+        btn.textContent = q.options[i];
+        btn.disabled = false;
+        btn.style.backgroundColor = "#ffb347";
+      }
+      document.getElementById("nextBtn").style.display = "none";
+    }
+
+    function selectOption(index) {
+      const q = quizData[currentQuestion];
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach((btn, i) => btn.disabled = true);
+
+      if(index === q.answer){
+        buttons[index].style.backgroundColor = "#76c7c0"; // verde se acertou
+        score++;
+      } else {
+        buttons[index].style.backgroundColor = "#ff6f61"; // vermelho se errou
+        buttons[q.answer].style.backgroundColor = "#76c7c0"; // verde no certo
+      }
+
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if(currentQuestion < quizData.length){
+        showQuestion();
+      } else {
+        document.getElementById("quiz").innerHTML = `<h2>Parabéns Dafne! Você acertou ${score} de ${quizData.length} perguntas!</h2>`;
+      }
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach((btn, i) => {
+      btn.addEventListener("click", () => selectOption(i));
+    });
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
